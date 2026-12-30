@@ -51,13 +51,6 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Keep the status generator mockup
-        # Its files are in a separate local git repo, so this checkout doesn't
-        # have them. Copy them over from the version that's already live.
-        run: |
-          git fetch --depth=1 origin gh-pages
-          git archive FETCH_HEAD status-generator-revamp | tar -x -C dist
-
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:

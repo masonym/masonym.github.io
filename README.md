@@ -20,4 +20,3 @@ Pushing to `main` builds the site and publishes it to the `gh-pages` branch (see
 
 - The Firebase values are GitHub secrets. If they change, update `.env` and run `gh secret set -f .env`.
 - `npm run deploy` still publishes from your machine if Actions is down.
-- The files in `public/status-generator-revamp` belong to a separate local git repo, so the workflow keeps whatever copy is already live. Run `npm run deploy` to publish changes to them.
