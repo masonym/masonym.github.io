@@ -1,0 +1,149 @@
+.section {
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--section) var(--gutter) 0;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
+    padding-top: 3rem;
+}
+
+.project + .project {
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.intro {
+    grid-column: 1 / 7;
+}
+
+.title {
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    font-weight: 700;
+    font-stretch: 108%;
+}
+
+.context {
+    margin-top: 0.5rem;
+    color: var(--text-soft);
+}
+
+.summary {
+    margin-top: 1.25rem;
+}
+
+.results {
+    margin-top: 1.25rem;
+    font-weight: 650;
+}
+
+.results li {
+    padding-left: 1rem;
+    border-left: 4px solid var(--torii);
+}
+
+.results li + li {
+    padding-top: 0.35rem;
+}
+
+.image {
+    grid-column: 7 / 13;
+    align-self: start;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.3rem;
+}
+
+/* Data flows left to right, so each step is drawn pointing at the next. */
+.pipeline {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+}
+
+.pipeline li {
+    padding: 1rem 0.75rem 1.1rem 1.75rem;
+    background: var(--surface);
+    font-size: 0.975rem;
+    line-height: 1.4;
+    clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 50%, calc(100% - 0.9rem) 100%, 0 100%, 0.9rem 50%);
+    margin-right: -0.7rem;
+}
+
+.pipeline li:first-child {
+    padding-left: 1.1rem;
+    clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 50%, calc(100% - 0.9rem) 100%, 0 100%);
+}
+
+.pipeline li:last-child {
+    margin-right: 0;
+}
+
+.pipeline strong {
+    display: block;
+    font-weight: 700;
+}
+
+.detail {
+    grid-column: 1 / 8;
+}
+
+.detail h4 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.detail p {
+    margin-top: 0.35rem;
+}
+
+.meta {
+    grid-column: 9 / 13;
+    color: var(--text-soft);
+    font-size: 0.975rem;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+@media (max-width: 52rem) {
+    .project {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .intro,
+    .image,
+    .pipeline,
+    .detail,
+    .meta {
+        grid-column: 1;
+    }
+
+    .pipeline {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pipeline li,
+    .pipeline li:first-child {
+        margin-right: 0;
+        padding: 0.85rem 1.1rem 1.35rem;
+        clip-path: polygon(0 0, 50% 0.6rem, 100% 0, 100% calc(100% - 0.6rem), 50% 100%, 0 calc(100% - 0.6rem));
+        text-align: center;
+    }
+
+    .pipeline li + li {
+        margin-top: -0.6rem;
+        padding-top: 1.2rem;
+    }
+}

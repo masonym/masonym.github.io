@@ -1,60 +1,71 @@
-import { useRef, useState, useEffect } from 'react';
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Header from './components/Header/Header.jsx';
-import Greetings from './components/Greetings/Greetings.jsx';
-import Intro from './components/Intro/Intro.jsx';
-import Projects from './components/Projects/Projects.jsx';
-import Footer from './components/Footer/Footer.jsx';
-import Contact from './components/Contact/Contact.jsx';
-import NotFound from './components/NotFound/NotFound.jsx';
-import AdventCalendar from './components/AdventCalendar/AdventCalendar.jsx';
+import Hero from './components/Hero/Hero.jsx';
+import Work from './components/Work/Work.jsx';
+import Experience from './components/Experience/Experience.jsx';
 import Skills from './components/Skills/Skills.jsx';
-import BirthMonth from './components/BirthMonth/BirthMonth.jsx';
+import Contact from './components/Contact/Contact.jsx';
+import Footer from './components/Footer/Footer.jsx';
+import NotFound from './components/NotFound/NotFound.jsx';
 
-import styles from './App.module.css'
+import styles from './App.module.css';
+
+// Unlinked pages. Loaded on demand so visitors to the main page don't download Firebase.
+const AdventCalendar = lazy(() => import('./components/AdventCalendar/AdventCalendar.jsx'));
+const BirthMonth = lazy(() => import('./components/BirthMonth/BirthMonth.jsx'));
+
+function Home() {
+    // Coming from another page to /#work, the section doesn't exist until React renders it.
+    useEffect(() => {
+        const id = window.location.hash.slice(1);
+        if (id) document.getElementById(id)?.scrollIntoView();
+    }, []);
+
+    return (
+        <div className={styles.app}>
+            <Header />
+            <main>
+                <Hero />
+                <Work />
+                <Experience />
+                <Skills />
+                <Contact />
+            </main>
+            <Footer />
+        </div>
+    );
+}
 
 function App() {
-
-  const homeRef = useRef(null);
-  const projectsRef = useRef(null);
-
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/advent" element={
-          <div style={{ margin: 0, padding: 0, overflow: 'hidden', height: '100vh', background: '#1a1a1a' }}>
-            <AdventCalendar />
-          </div>
-        } />
-        <Route path="/birth-month" element={
-          <div className={styles.app}>
-            <Header homeRef={homeRef} projectsRef={projectsRef} />
-            <BirthMonth />
-            <Footer />
-          </div>
-        } />
-        <Route path="/" element={
-          <div className={styles.app}>
-            <Header homeRef={homeRef} projectsRef={projectsRef} />
-            
-            
-            <div ref={homeRef}>
-              <Greetings />
-              <Intro />
-              <Skills />
-            </div>
-      
-            <div ref={projectsRef}>
-              <Projects/>
-            </div>
-            <Contact/>
-            <Footer />
-          </div>
-        }/>
-        <Route path="*" element={<NotFound/>}/>
-      </Routes>
-    </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <Suspense fallback={null}>
+                <Routes>
+                    <Route path="/advent" element={
+                        <div style={{ margin: 0, padding: 0, overflow: 'hidden', height: '100vh', background: '#1a1a1a', textAlign: 'center' }}>
+                            <AdventCalendar />
+                        </div>
+                    } />
+                    <Route path="/birth-month" element={
+                        <div className={styles.app} style={{ textAlign: 'center' }}>
+                            <Header />
+                            <BirthMonth />
+                            <Footer />
+                        </div>
+                    } />
+                    <Route path="/" element={<Home />} />
+                    <Route path="*" element={
+                        <div className={styles.app}>
+                            <Header />
+                            <NotFound />
+                            <Footer />
+                        </div>
+                    } />
+                </Routes>
+            </Suspense>
+        </BrowserRouter>
+    );
 }
 
 export default App;

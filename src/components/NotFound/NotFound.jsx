@@ -1,13 +1,12 @@
-import { Link } from "react-router-dom";
+import styles from './NotFound.module.css';
 
 function NotFound() {
     return (
-        <div>
-            <h1>Oops! You seem to be lost.</h1>
-            <p>Click here to go home:</p>
-            <Link to='/'>Home</Link>
-        </div>
-    )
+        <main className={styles.main}>
+            <h1>This page doesn&apos;t exist</h1>
+            <p>The link may be old. <a href="/">Go to the home page</a></p>
+        </main>
+    );
 }
 
 export default NotFound;

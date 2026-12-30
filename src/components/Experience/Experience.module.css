@@ -1,0 +1,49 @@
+.section {
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--section) var(--gutter) 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 0.25rem 2.5rem;
+    margin-top: 2.5rem;
+}
+
+.dates,
+.org {
+    color: var(--text-soft);
+}
+
+.role {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.note {
+    max-width: 42rem;
+    margin-top: 0.75rem;
+}
+
+.points {
+    max-width: 42rem;
+    margin-top: 0.75rem;
+    padding-left: 1.15rem;
+    list-style: disc;
+}
+
+.points li + li {
+    margin-top: 0.35rem;
+}
+
+.points li::marker {
+    color: var(--accent);
+}
+
+@media (max-width: 44rem) {
+    .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

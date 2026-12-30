@@ -277,6 +277,6 @@
 }
 
 /* Dark mode box shadow adjustments */
-body[data-theme="dark"] .container {
+:root[data-theme="dark"] .container {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
